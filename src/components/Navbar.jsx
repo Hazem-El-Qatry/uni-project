@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [isAuthed, setIsAuthed] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 2);
@@ -12,6 +15,28 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await axios.get("/server/api/me.php", { withCredentials: true });
+        setIsAuthed(Boolean(res.data?.ok));
+      } catch (err) {
+        setIsAuthed(false);
+      }
+    };
+    checkAuth();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await axios.post("/server/api/logout.php", {}, { withCredentials: true });
+      setIsAuthed(false);
+      navigate("/login");
+    } catch (err) {
+      // no-op
+    }
+  };
 
   return (
     <nav
@@ -60,6 +85,24 @@ export default function Navbar() {
               <NavLink className="btn btn-warning ms-lg-3" to="/contact">
                 Get a Quote
               </NavLink>
+            </li>
+            {isAuthed && (
+              <li className="nav-item px-2">
+                <NavLink className="btn btn-outline-light ms-lg-2" to="/admin">
+                  Dashboard
+                </NavLink>
+              </li>
+            )}
+            <li className="nav-item px-2">
+              {isAuthed ? (
+                <button className="btn btn-outline-light ms-lg-2" onClick={handleLogout} type="button">
+                  Logout
+                </button>
+              ) : (
+                <NavLink className="btn btn-outline-light ms-lg-2" to="/login">
+                  Admin Login
+                </NavLink>
+              )}
             </li>
           </ul>
         </div>

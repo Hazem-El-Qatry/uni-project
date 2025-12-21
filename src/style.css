@@ -560,3 +560,125 @@ main {
   border-radius: 2px;
   margin: 12px auto 0;
 }
+
+/* Blog layout and theme */
+.blog-page {
+  background-color: transparent;
+}
+
+.blog-page .blog-hero-title {
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #0b1f2c;
+}
+.blog-page .blog-meta {
+  color: #6c757d;
+}
+.blog-page .blog-figure img {
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+}
+
+/* Blog page refinements: ensure article text fits well */
+.blog-page .blog-content {
+  /* Keep the block centered but left-align text for readability */
+  text-align: left;
+  word-break: break-word;
+  hyphens: auto;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 28px 32px;
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.1);
+}
+
+.blog-page .blog-content p {
+  margin: 0 0 1rem 0; /* space between paragraphs */
+}
+.blog-page .blog-content p {
+  color: #0b1f2c;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.blog-content h2 {
+  font-weight: 700;
+  margin-top: 1.25rem;
+}
+.blog-content h3 {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.blog-content ul {
+  padding-left: 1.25rem;
+}
+.blog-content li {
+  margin-bottom: 0.5rem;
+}
+.blog-content blockquote {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #ffc107; /* Bootstrap warning */
+  background: rgba(255, 193, 7, 0.1);
+  border-radius: 0.5rem;
+}
+
+/* Login page */
+.login-hero {
+  position: relative;
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.7),
+      rgba(255, 255, 255, 0.7)
+    ),
+    url("/assets/contactBG.jpg") center/cover no-repeat;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: #ffc107;
+}
+.login-hero-content {
+  color: #0b1f2c;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.login-hero-title {
+  font-weight: 800;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.auth-card {
+  border: 1px solid #e6edf3;
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+}
+.auth-input {
+  border-radius: 24px;
+  border: 1px solid #e6edf3;
+  padding: 12px 16px;
+}
+.auth-actions .btn {
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Back button styling to match site buttons */
+.btn-blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.quote-banner-ornament {
+  width: 60px;
+  height: 4px;
+  background: #ffc107;
+  border-radius: 2px;
+  margin: 12px auto 0;
+}

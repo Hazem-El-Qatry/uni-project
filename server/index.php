@@ -1,4 +1,5 @@
 <?php
+session_start();
 $DB_HOST = getenv('DB_HOST') ?: 'localhost';
 $DB_NAME = getenv('DB_NAME') ?: 'npoinfo';
 $DB_USER = getenv('DB_USER') ?: 'root';
@@ -24,5 +25,22 @@ function json_input() {
 function json_output($payload) {
   header('Content-Type: application/json');
   echo json_encode($payload);
+}
+
+function current_user() {
+  return [
+    'id' => $_SESSION['user_id'] ?? null,
+    'username' => $_SESSION['username'] ?? null,
+    'role' => $_SESSION['role'] ?? null,
+  ];
+}
+
+function require_admin() {
+  $role = $_SESSION['role'] ?? null;
+  if ($role !== 'admin') {
+    http_response_code(401);
+    json_output(['ok' => false, 'message' => 'Unauthorized']);
+    exit;
+  }
 }
 

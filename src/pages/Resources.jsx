@@ -1,9 +1,26 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function Resources() {
+  const [dynBlogs, setDynBlogs] = useState([]);
   useEffect(() => {
-    const elements = document.querySelectorAll(".resources-blogs .reveal");
+    const load = async () => {
+      try {
+        const res = await fetch("/server/api/blogs_list.php", { credentials: "include" });
+        const data = await res.json();
+        setDynBlogs(Array.isArray(data.blogs) ? data.blogs : []);
+      } catch (err) {
+        setDynBlogs([]);
+      }
+    };
+    load();
+  }, []);
+
+  // Ensure newly loaded dynamic cards are observed for reveal animation
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      ".resources-blogs .reveal:not(.show)"
+    );
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -16,7 +33,8 @@ export default function Resources() {
     );
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [dynBlogs]);
+
   return (
     <div className="resources-page">
       <section className="resources-hero">
@@ -49,7 +67,7 @@ export default function Resources() {
                 <h5 className="blog-title mt-3">
                   Tips & Ideas: Solicit the Best Auction Items for Nonprofits
                 </h5>
-                <Link to="/resources" className="btn btn-warning mt-2 btn-blog">
+                <Link to="/resources/auction-items" className="btn btn-warning mt-2 btn-blog">
                   Read The Blog
                 </Link>
               </div>
@@ -64,7 +82,7 @@ export default function Resources() {
                 <h5 className="blog-title mt-3">
                   Do Your Donors Work For Socially Responsible Companies?
                 </h5>
-                <Link to="/resources" className="btn btn-warning mt-2 btn-blog">
+                <Link to="/resources/socially-responsible-companies" className="btn btn-warning mt-2 btn-blog">
                   Read The Blog
                 </Link>
               </div>
@@ -79,7 +97,7 @@ export default function Resources() {
                 <h5 className="blog-title mt-3">
                   Volunteer Time Off Programs: A Smart Nonprofit’s VTO Guide
                 </h5>
-                <Link to="/resources" className="btn btn-warning mt-2 btn-blog">
+                <Link to="/resources/vto-guide" className="btn btn-warning mt-2 btn-blog">
                   Read The Blog
                 </Link>
               </div>
@@ -94,11 +112,28 @@ export default function Resources() {
                 <h5 className="blog-title mt-3">
                   A Complete Look at Volunteer Grants For Fundraisers
                 </h5>
-                <Link to="/resources" className="btn btn-warning mt-2 btn-blog">
+                <Link to="/resources/volunteer-grants" className="btn btn-warning mt-2 btn-blog">
                   Read The Blog
                 </Link>
               </div>
             </div>
+
+            {/* dynamic blogs from admin */}
+            {dynBlogs.map((b) => (
+              <div className="col-md-6" key={b.id}>
+                <div className="blog-card reveal">
+                  <img
+                    className="img-fluid blog-img"
+                    src={b.image_url || "https://picsum.photos/id/1015/1200/600"}
+                    alt={b.title}
+                  />
+                  <h5 className="blog-title mt-3">{b.title}</h5>
+                  <Link to={`/resources/blog/${b.slug || b.id}`} className="btn btn-warning mt-2 btn-blog">
+                    Read The Blog
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

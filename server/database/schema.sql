@@ -12,3 +12,28 @@ CREATE TABLE IF NOT EXISTS `leads` (
   INDEX (`email`)
 ) ENGINE=InnoDB;
 
+-- Users table for admin authentication
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(100) NOT NULL UNIQUE,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `role` VARCHAR(20) NOT NULL DEFAULT 'admin',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX (`username`)
+) ENGINE=InnoDB;
+
+-- Blogs table managed by admin
+CREATE TABLE IF NOT EXISTS `blogs` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(255) NOT NULL,
+  `body` MEDIUMTEXT NOT NULL,
+  `slug` VARCHAR(255) NULL UNIQUE,
+  `image_url` VARCHAR(255) NULL,
+  `author_id` INT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`author_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  INDEX (`created_at`)
+) ENGINE=InnoDB;
+

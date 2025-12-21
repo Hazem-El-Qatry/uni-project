@@ -45,30 +45,24 @@ export default function Footer() {
             <h6 className="footer-heading">Our Blog</h6>
             <ul className="list-unstyled footer-links">
               <li>
-                <a className="footer-link" href="/resources#blog-auction-items">
+                <NavLink className="footer-link" to="/resources/auction-items">
                   Tips & Ideas: Best Auction Items for Nonprofits
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  className="footer-link"
-                  href="/resources#blog-socially-responsible"
-                >
+                <NavLink className="footer-link" to="/resources/socially-responsible-companies">
                   Do Donors Work For Socially Responsible Companies?
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a className="footer-link" href="/resources#blog-vto-guide">
+                <NavLink className="footer-link" to="/resources/vto-guide">
                   Volunteer Time Off Programs: VTO Guide
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  className="footer-link"
-                  href="/resources#blog-volunteer-grants"
-                >
+                <NavLink className="footer-link" to="/resources/volunteer-grants">
                   Volunteer Grants For Fundraisers
-                </a>
+                </NavLink>
               </li>
             </ul>
           </div>
